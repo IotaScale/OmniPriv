@@ -227,6 +227,7 @@ const MODULE_NAME: Record<string, string> = {
 };
 
 const NAV = [
+    { id: "cs-featured", label: "Featured story" },
     { id: "cs-patterns", label: "The six patterns" },
     { id: "cs-review", label: "The review" },
     { id: "cs-outputs", label: "What it produces" },
@@ -259,6 +260,54 @@ export default function CaseStudiesPage() {
             >
                 <FactsStrip facts={FACTS} />
             </PageHero>
+
+            {/* ─── FEATURED CASE STUDY ────────────────────────────── */}
+            <section id="cs-featured" className={sectionLine}>
+                <div className="container-xl op-sec">
+                    <Link
+                        href="/case-studies/ict-provider-ai-pam"
+                        className="aip-card group grid min-w-0 gap-8 overflow-hidden rounded-3xl border p-6 sm:p-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-center lg:gap-12 lg:p-10"
+                        data-aos="fade-up"
+                    >
+                        <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="rounded-full bg-[#00B8DB]/10 px-3 py-1 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-[#00667A] dark:text-[#7FE3F2]">
+                                    Featured case study
+                                </span>
+                                <span className="rounded-full border border-amber-500/30 bg-amber-400/10 px-3 py-1 text-[0.6875rem] font-semibold text-amber-700 dark:text-amber-300">
+                                    Illustrative scenario
+                                </span>
+                            </div>
+                            <h2 className="op-h2 mt-5">How an ICT provider controls AI development and vibe coding</h2>
+                            <p className="mt-4 max-w-[40rem] text-[1.0156rem] leading-[1.7] text-slate-600 dark:text-slate-400">
+                                AI coding agents were running on admin keys nobody could trace. A regional telecom and managed services provider moved every agent onto short-lived, approved and recorded access with OmniPriv AI PAM.
+                            </p>
+                            <span className="mt-6 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold op-link">
+                                Read the case study
+                                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                            </span>
+                        </div>
+                        <dl className="grid grid-cols-2 gap-3">
+                            {[
+                                { v: "0", k: "standing agent credentials" },
+                                { v: "100%", k: "risky actions approved by a person" },
+                                { v: "< 2 min", k: "to trace an agent action" },
+                                { v: "3 days", k: "audit preparation" },
+                            ].map((f) => (
+                                <div key={f.k} className="rounded-2xl border border-slate-900/[0.08] bg-slate-50 p-4 dark:border-white/[0.08] dark:bg-white/[0.03]">
+                                    <dt className="sr-only">{f.k}</dt>
+                                    <dd>
+                                        <span className="block text-[1.625rem] font-bold leading-none tracking-[-0.03em] text-[#0a1628] dark:text-white" style={{ fontFamily: "var(--font-syne)" }}>
+                                            {f.v}
+                                        </span>
+                                        <span className="mt-2 block text-[0.75rem] leading-snug text-slate-600 dark:text-slate-400">{f.k}</span>
+                                    </dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </Link>
+                </div>
+            </section>
 
             {/* ─── THE PATTERNS ───────────────────────────────────── */}
             <section id="cs-patterns" className={cn(mutedBand, sectionLine)}>

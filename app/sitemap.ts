@@ -10,7 +10,7 @@ const BASE_URL = "https://omnipriv.com";
  * pages are edited; `new Date()` told search engines every page changed on
  * every deploy, which teaches them to ignore the field.
  */
-const SITE_UPDATED = new Date("2026-10-13");
+const SITE_UPDATED = new Date("2026-12-08");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // ── Static pages ──────────────────────────────────────
@@ -27,9 +27,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/enterprise`,     lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/about`,          lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/demo`,           lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE_URL}/events/black-hat-mea-2026`, lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.8 },
+    // Black Hat MEA 2026 postponed: hidden for now.
+    // { url: `${BASE_URL}/events/black-hat-mea-2026`, lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/blog`,           lastModified: SITE_UPDATED, changeFrequency: "weekly",  priority: 0.8 },
     { url: `${BASE_URL}/case-studies`,   lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE_URL}/case-studies/ict-provider-ai-pam`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/docs`,           lastModified: SITE_UPDATED, changeFrequency: "weekly",  priority: 0.7 },
     { url: `${BASE_URL}/security`,       lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/privacy-policy`, lastModified: SITE_UPDATED, changeFrequency: "yearly",  priority: 0.4 },

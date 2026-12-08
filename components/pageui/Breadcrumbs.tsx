@@ -39,6 +39,7 @@ const LABELS: Record<string, string> = {
     "/about": "About",
     "/blog": "Blog",
     "/case-studies": "Case Studies",
+    "/case-studies/ict-provider-ai-pam": "ICT provider: AI PAM",
     "/docs": "Documentation",
     "/demo": "Request a Demo",
     "/events": "Events",

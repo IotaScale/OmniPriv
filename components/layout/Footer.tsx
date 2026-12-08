@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { CalendarDays, Mail, MapPin, ArrowRight } from "lucide-react";
+import { /* CalendarDays, */ Mail, MapPin, ArrowRight } from "lucide-react"; // CalendarDays: Black Hat MEA 2026 postponed: hidden for now
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 
-import { EVENT } from "@/components/events/event";
+// Black Hat MEA 2026 postponed: hidden for now.
+// import { EVENT } from "@/components/events/event";
 import {
   EMAILJS_NEWSLETTER_TEMPLATE_ID,
   EMAILJS_PUBLIC_KEY,
@@ -42,7 +43,7 @@ const companyLinks = [
   { label: "Partner Portal", href: "https://partner.omnipriv.com" },
   { label: "Customer Support", href: "https://support.omnipriv.com" },
   { label: "Contact Sales", href: "/demo" },
-  { label: "Black Hat MEA 2026", href: "/events/black-hat-mea-2026" },
+  // { label: "Black Hat MEA 2026", href: "/events/black-hat-mea-2026" }, // Black Hat MEA 2026 postponed: hidden for now
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms of Service", href: "/terms" },
 ];
@@ -250,6 +251,7 @@ export default function Footer() {
             </p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:flex-row md:w-auto">
+            {/* Black Hat MEA 2026 postponed: hidden for now.
             <Link
               href={EVENT.href}
               className="btn-secondary whitespace-nowrap flex-shrink-0 justify-center"
@@ -257,6 +259,7 @@ export default function Footer() {
               <CalendarDays className="w-4 h-4" aria-hidden="true" />
               Meet us at Black Hat MEA
             </Link>
+            */}
             <Link
               href="/demo"
               className="btn-primary whitespace-nowrap flex-shrink-0 justify-center"

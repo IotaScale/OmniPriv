@@ -67,11 +67,12 @@ const nextConfig = {
       { source: '/portal-admin/:path*', destination: 'https://partner.omnipriv.com/channel-admin/login', permanent: false },
       { source: '/support', destination: 'https://support.omnipriv.com', permanent: false },
       // There is one event page; /events is the stable entry point.
-      {
-        source: '/events',
-        destination: '/events/black-hat-mea-2026',
-        permanent: false,
-      },
+      // Black Hat MEA 2026 postponed: hidden for now.
+      // {
+      //   source: '/events',
+      //   destination: '/events/black-hat-mea-2026',
+      //   permanent: false,
+      // },
       // Module URL shortened (October 2026): the brand name added nothing.
       {
         source: '/platform/secure-ai-agents-omnipriv',

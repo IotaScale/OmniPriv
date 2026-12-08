@@ -278,7 +278,7 @@ const stats = [
 
 const keepReading = [
     { href: "/ai-pam", label: "How the AI-PAM engine scores a session" },
-    { href: "/case-studies", label: "Read the anomaly detection case study" },
+    { href: "/case-studies/ict-provider-ai-pam", label: "Case study: AI coding agents at an ICT provider" },
     { href: "/security", label: "Security architecture and framework mappings" },
 ];
 

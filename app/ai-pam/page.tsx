@@ -876,7 +876,7 @@ export default function AiPamPage() {
                         links={[
                             { href: "/solutions/ai-pam-solutions", label: "AI PAM solutions for your estate" },
                             { href: "/blog/ai-pam-solutions", label: "Guide: AI PAM explained" },
-                            { href: "/platform/secure-ai-agents", label: "Secure AI Agents module" },
+                            { href: "/case-studies/ict-provider-ai-pam", label: "Case study: AI PAM at an ICT provider" },
                         ]}
                     />
                 </div>

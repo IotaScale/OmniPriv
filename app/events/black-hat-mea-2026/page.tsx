@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { ArrowRight, CalendarCheck, CalendarPlus, FlaskConical, MapPin, Navigation, Network, Server, Target, Timer } from "lucide-react";
 
 import EventForm from "@/components/events/EventForm";
@@ -28,6 +29,10 @@ import type { RichText } from "@/lib/rich-text";
  * site; no booth numbers, customer counts or claims we cannot stand behind.
  */
 
+// Black Hat MEA 2026 postponed: hidden for now. Restore the block below
+// (and delete this short one) when the page comes back.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
+/*
 export const metadata: Metadata = {
     title: `Meet OmniPriv at ${EVENT.name}, Riyadh`,
     description: `OmniPriv is exhibiting at ${EVENT.name} in ${EVENT.location}, ${EVENT.dates}. Book a meeting with the team and see how AI-powered PAM secures privileged users, machines and AI agents.`,
@@ -39,6 +44,7 @@ export const metadata: Metadata = {
         description: `Book a meeting with OmniPriv at ${EVENT.name}, ${EVENT.dates}, ${EVENT.location}.`,
     },
 };
+*/
 
 const FACTS = [
     { value: "01–03", label: "December 2026" },
@@ -174,6 +180,10 @@ const eventSchema = {
 };
 
 export default function BlackHatMeaPage() {
+    // Black Hat MEA 2026 postponed: hidden for now. The page answers 404 while this
+    // line is here; delete it (and the import above) to bring the page back.
+    notFound();
+
     return (
         <div className="aip">
             <script
