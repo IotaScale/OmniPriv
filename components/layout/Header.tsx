@@ -30,6 +30,7 @@ import {
   BrainCircuit,
   Bot,
   Handshake,
+  LifeBuoy,
 } from "lucide-react";
 
 /*
@@ -281,6 +282,16 @@ export default function Header() {
           {/* Right side */}
           <div className="hidden lg:flex items-center gap-2">
             <ThemeToggle />
+            {/* Customer Support: icon-only on narrow desktops, labelled from xl up. */}
+            <a
+              href="https://support.omnipriv.com"
+              aria-label="Customer Support"
+              title="Customer Support"
+              className="px-2.5 xl:px-3 h-9 inline-flex items-center gap-1.5 rounded-lg text-[0.875rem] font-medium text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors"
+            >
+              <LifeBuoy className="w-4 h-4 text-[#00B8DB]" aria-hidden="true" />
+              <span className="hidden xl:inline">Support</span>
+            </a>
             <Link
               href="https://partner.omnipriv.com"
               className="px-3 h-9 inline-flex items-center text-[0.875rem] font-medium text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors"
@@ -557,12 +568,21 @@ export default function Header() {
               Request a Demo
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              href="https://partner.omnipriv.com"
-              className="h-12 inline-flex items-center justify-center rounded-xl border border-slate-900/[0.12] dark:border-white/[0.12] text-sm font-semibold text-slate-800 dark:text-slate-200"
-            >
-              Partner Portal
-            </Link>
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href="https://support.omnipriv.com"
+                className="h-12 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-900/[0.12] dark:border-white/[0.12] text-sm font-semibold text-slate-800 dark:text-slate-200"
+              >
+                <LifeBuoy className="w-4 h-4 text-[#00B8DB]" aria-hidden="true" />
+                Support
+              </a>
+              <Link
+                href="https://partner.omnipriv.com"
+                className="h-12 inline-flex items-center justify-center rounded-xl border border-slate-900/[0.12] dark:border-white/[0.12] text-sm font-semibold text-slate-800 dark:text-slate-200"
+              >
+                Partner Portal
+              </Link>
+            </div>
           </div>
         </div>
       </div>

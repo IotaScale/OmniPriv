@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { /* CalendarDays, */ Mail, MapPin, ArrowRight } from "lucide-react"; // CalendarDays: Black Hat MEA 2026 postponed: hidden for now
+import { /* CalendarDays, */ Mail, MapPin, ArrowRight, LifeBuoy } from "lucide-react"; // CalendarDays: Black Hat MEA 2026 postponed: hidden for now
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 
@@ -247,10 +247,17 @@ export default function Footer() {
               Ready to secure your privileged access?
             </p>
             <p className="text-slate-600 dark:text-slate-400 text-sm">
-              Talk to our PAM experts and get a personalized demo.
+              Talk to our PAM experts and get a personalized demo. Already a customer? Our support team is here to help.
             </p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:flex-row md:w-auto">
+            <a
+              href="https://support.omnipriv.com"
+              className="btn-secondary whitespace-nowrap flex-shrink-0 justify-center"
+            >
+              <LifeBuoy className="w-4 h-4 text-[#00B8DB]" aria-hidden="true" />
+              Customer Support
+            </a>
             {/* Black Hat MEA 2026 postponed: hidden for now.
             <Link
               href={EVENT.href}
