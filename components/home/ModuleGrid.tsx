@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Bot, Cpu, Sparkles, Users } from "lucide-react";
+import { ArrowRight, Bot, Code2, Cpu, Sparkles, Users } from "lucide-react";
 
 import { solutions, solutionHref } from "@/app/platform/data";
 
@@ -16,6 +16,8 @@ const BY_IDENTITY = [
     { href: "/solutions/ai-agent-security", label: "AI agents", icon: Bot },
     { href: "/solutions/ai-pam-solutions", label: "AI-ready PAM", icon: Sparkles },
 ];
+
+const BY_INDUSTRY = [{ href: "/solutions/pam-for-software-houses", label: "Software houses", icon: Code2 }];
 
 export default function ModuleGrid() {
     return (
@@ -74,6 +76,17 @@ export default function ModuleGrid() {
                     <span className="text-[0.875rem] font-semibold text-[#0a1628] dark:text-white">Or start from the identity:</span>
                     <ul className="flex flex-wrap gap-2">
                         {BY_IDENTITY.map((b) => (
+                            <li key={b.href}>
+                                <Link href={b.href} className="inline-flex h-10 items-center gap-2 rounded-full border border-slate-900/[0.1] dark:border-white/[0.1] bg-white dark:bg-[#15171a] px-4 text-[0.875rem] font-semibold text-slate-700 dark:text-slate-200 transition-colors hover:border-[#00B8DB]/50 hover:text-[#00667A] dark:hover:text-[#7FE3F2] active:scale-[0.97]">
+                                    <b.icon className="w-4 h-4" aria-hidden="true" />
+                                    {b.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                    <span className="text-[0.875rem] font-semibold text-[#0a1628] dark:text-white sm:ml-4">Or by industry:</span>
+                    <ul className="flex flex-wrap gap-2">
+                        {BY_INDUSTRY.map((b) => (
                             <li key={b.href}>
                                 <Link href={b.href} className="inline-flex h-10 items-center gap-2 rounded-full border border-slate-900/[0.1] dark:border-white/[0.1] bg-white dark:bg-[#15171a] px-4 text-[0.875rem] font-semibold text-slate-700 dark:text-slate-200 transition-colors hover:border-[#00B8DB]/50 hover:text-[#00667A] dark:hover:text-[#7FE3F2] active:scale-[0.97]">
                                     <b.icon className="w-4 h-4" aria-hidden="true" />

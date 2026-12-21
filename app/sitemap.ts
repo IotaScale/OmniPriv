@@ -10,7 +10,7 @@ const BASE_URL = "https://omnipriv.com";
  * pages are edited; `new Date()` told search engines every page changed on
  * every deploy, which teaches them to ignore the field.
  */
-const SITE_UPDATED = new Date("2026-12-08");
+const SITE_UPDATED = new Date("2026-12-21");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // ── Static pages ──────────────────────────────────────

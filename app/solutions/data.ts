@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Bot, Cpu, Server, UserCheck } from "lucide-react";
+import { Bot, Code2, Cpu, Server, UserCheck } from "lucide-react";
 
 /**
  * Registry of solution pages.
@@ -73,6 +73,18 @@ export const solutions: SolutionMeta[] = [
             "Secure AI agents, machine identities, and privileged access with OmniPriv AI PAM solutions, JIT access, credential security, monitoring, and Zero Trust.",
         icon: Bot,
         order: 4,
+    },
+    {
+        slug: "pam-for-software-houses",
+        eyebrow: "PAM for software houses",
+        cardTitle: "PAM for Software Houses",
+        description:
+            "Stop sharing client passwords. Vault credentials, expire contractor access and record every session for developers and AI coding agents.",
+        metaTitle: "PAM for Software Houses: Secure Client Access | OmniPriv",
+        metaDescription:
+            "Stop sharing client passwords. OmniPriv PAM vaults credentials, expires contractor access and records every session, for developers and AI coding agents.",
+        icon: Code2,
+        order: 5,
     },
 ];
 

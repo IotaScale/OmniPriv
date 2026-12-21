@@ -31,6 +31,7 @@ const LABELS: Record<string, string> = {
     "/solutions/human-identity-security": "Human Identity Security",
     "/solutions/machine-identity-security": "Machine Identity Security",
     "/solutions/ai-pam-solutions": "AI PAM Solutions",
+    "/solutions/pam-for-software-houses": "PAM for Software Houses",
     "/ai-pam": "AI-PAM Engine",
     "/features": "Features",
     "/integrations": "Integrations",

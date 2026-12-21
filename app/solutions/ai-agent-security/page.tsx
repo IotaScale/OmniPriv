@@ -71,7 +71,7 @@ const IDENTITIES = ["Human", "Machine", "Vendor", "AI / automated"];
 const keepReading = [
     { href: "/platform/secure-ai-agents", label: "Secure AI Agents module" },
     { href: "/ai-pam", label: "OmniPriv AI-PAM" },
-    { href: "/solutions/machine-identity-security", label: "Machine identity security" },
+    { href: "/solutions/pam-for-software-houses", label: "PAM for software houses" },
 ];
 
 export default function AiAgentSecurityPage() {
