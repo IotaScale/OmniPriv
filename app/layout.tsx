@@ -5,6 +5,7 @@ import "./globals.css";
 import AppChrome from "@/components/layout/AppChrome";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import AosProvider from "@/components/ui/AosProvider";
+import { SOCIAL_URLS } from "@/lib/social";
 
 /*
  * Type system.
@@ -82,6 +83,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@OmniPrivPAM",
+    creator: "@OmniPrivPAM",
     title: "OmniPriv: Enterprise PAM",
     description:
       "Enterprise Privileged Access Management. AI-native. Always-on audit. Request a demo.",
@@ -145,7 +148,7 @@ export default function RootLayout({
                 postalCode: "20853",
                 addressCountry: "US",
               },
-              sameAs: ["https://www.linkedin.com/company/OmniPriv"],
+              sameAs: SOCIAL_URLS,
             }),
           }}
         />

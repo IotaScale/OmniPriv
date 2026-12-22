@@ -8,6 +8,7 @@ import emailjs from "@emailjs/browser";
 
 // Black Hat MEA 2026 postponed: hidden for now.
 // import { EVENT } from "@/components/events/event";
+import SocialLinks from "@/components/layout/SocialLinks";
 import {
   EMAILJS_NEWSLETTER_TEMPLATE_ID,
   EMAILJS_PUBLIC_KEY,
@@ -173,6 +174,12 @@ export default function Footer() {
                   <div>Rockville MD 20853, USA</div>
                 </div>
               </div>
+            </div>
+
+            {/* Social profiles */}
+            <div className="mt-6">
+              <p className="text-slate-900/70 dark:text-white/70 font-medium text-xs mb-3">Follow OmniPriv</p>
+              <SocialLinks />
             </div>
           </div>
 
