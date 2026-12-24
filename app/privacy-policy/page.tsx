@@ -21,7 +21,7 @@ By using our website or services, you agree to the collection and use of informa
 
 Information You Provide Directly
 - Contact and account information: name, work email address, phone number, job title, company name, and company size when you fill out forms, request demos, or register for an account.
-- Communications: messages you send us via email, web forms, or support tickets.
+- Communications: messages you send us via email, web forms, website live chat, or support tickets.
 - Payment information: processed by our PCI-DSS compliant payment processors; we do not store raw card data.
 - Usage data: configuration settings, access logs, and session metadata when you use the OmniPriv platform.
 
@@ -61,7 +61,7 @@ Information From Third Parties
     title: "How We Share Your Information",
     content: `We do not sell your personal information. We share your information only in the following circumstances:
 
-- Service providers: Trusted vendors who perform services on our behalf (cloud hosting, payment processing, email delivery, analytics) under contractual data processing agreements.
+- Service providers: Trusted vendors who perform services on our behalf (cloud hosting, payment processing, email delivery, analytics, website live chat) under contractual data processing agreements. Our website live chat is provided by tawk.to, which processes and stores the messages and contact details you enter in the chat on our behalf.
 - Business transfers: In connection with a merger, acquisition, or sale of assets, in which case we will notify you and your information will remain subject to this Privacy Policy.
 - Legal requirements: When required by law, court order, or government authority; when necessary to protect OmniPriv's rights; or to prevent fraud or criminal activity.
 - With your consent: When you have explicitly authorized us to share your information with a third party.
@@ -100,6 +100,7 @@ No method of transmission over the Internet or electronic storage is 100% secure
 
 - Keep you signed in and remember your preferences (essential cookies)
 - Analyze website usage and performance (analytics cookies, providers: Google Analytics, Mixpanel)
+- Provide website live chat and keep your conversation open as you move between pages (chat cookies, provider: tawk.to)
 - Personalize content and advertising (marketing cookies, providers: HubSpot, LinkedIn Insight Tag)
 
 You can control cookies through your browser settings or opt out of analytics tracking via our consent banner. Disabling certain cookies may affect website functionality.`,
@@ -153,7 +154,7 @@ export default function PrivacyPolicyPage() {
       title="Privacy Policy"
       kind="privacy"
       contact="privacy@OmniPriv.com"
-      updated={<>Effective Date: January 1, 2025 &bull; Last Updated: January 1, 2025</>}
+      updated={<>Effective Date: January 1, 2025 &bull; Last Updated: December 24, 2026</>}
       intro={
         <p>
           <strong className="font-semibold text-[#0a1628] dark:text-white">Summary:</strong> OmniPriv is a B2B enterprise security company. We collect contact information when you interact with us, use it to provide our services, don&apos;t sell it, protect it with controls mapped to SOC 2 and ISO 27001, and honor your data rights. Questions? Email{" "}

@@ -126,7 +126,7 @@ export function BackToTop() {
         <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className={`fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-900/[0.1] dark:border-white/[0.12] bg-white/90 dark:bg-[#15171a]/90 text-slate-700 dark:text-slate-200 shadow-lg backdrop-blur transition-[opacity,transform] duration-200 hover:text-[#00667A] active:scale-[0.97] print:hidden ${show ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-2"}`}
+            className={`fixed bottom-24 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-900/[0.1] dark:border-white/[0.12] bg-white/90 dark:bg-[#15171a]/90 text-slate-700 dark:text-slate-200 shadow-lg backdrop-blur transition-[opacity,transform] duration-200 hover:text-[#00667A] active:scale-[0.97] print:hidden ${show ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-2"}`}
             aria-label="Back to top"
             tabIndex={show ? 0 : -1}
         >

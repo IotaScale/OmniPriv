@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 // import EventPopup from "@/components/events/EventPopup";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import LiveChat from "@/components/layout/LiveChat";
 
 export default function AppChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -25,6 +26,7 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
       <main className="pt-[4.5rem]">{children}</main>
       <Footer />
       {/* <EventPopup /> */}
+      <LiveChat />
     </>
   );
 }
