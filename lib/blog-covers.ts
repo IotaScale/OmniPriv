@@ -14,6 +14,9 @@
  * premium, including the obvious-looking "bank vault" and "Riyadh Kingdom
  * Tower" candidates.
  *
+ * Covers were re-picked in December 2026 so each one matches its article's
+ * topic (vault, keys, hourglass for JIT, hospital for HIPAA and so on).
+ *
  * Host is `images.unsplash.com`, which is already allowed in
  * next.config.js `images.remotePatterns`.
  */
@@ -27,113 +30,117 @@ const url = (id: string) =>
     `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=70`;
 
 export const blogCovers: Record<string, BlogCover> = {
+    "modern-pam-privileged-access-management-tools-for-ai-agents-2027": {
+        src: url("photo-1694903089438-bf28d4697d9a"),
+        alt: "Robot hand and human hand reaching toward the letters AI",
+    },
+    "ai-pam-solutions": {
+        src: url("photo-1677442135703-1787eea5ce01"),
+        alt: "Circuit board with a glowing brain outline, representing AI",
+    },
     "privileged-access-management-solutions-guide-2026": {
-        src: url("photo-1565665532830-0dfd1facb1a9"),
-        alt: "Laptop computer open on a desk",
+        src: url("photo-1582139329536-e7284fece509"),
+        alt: "Heavy steel vault door with a circular locking wheel",
     },
     "what-is-privileged-access-management": {
-        src: url("photo-1537884944318-390069bb8665"),
-        alt: "Source code displayed on a dark monitor",
+        src: url("photo-1584985429926-08867327d3a6"),
+        alt: "Old black skeleton key on a plain background",
     },
     "complete-pam-guide-2026": {
         src: url("photo-1695668548342-c0c1ad479aee"),
         alt: "Rack of servers in a server room",
     },
     "privileged-account-breaches-2025": {
-        src: url("photo-1544197150-b99a580bb7a8"),
-        alt: "Blue network patch cable connected to a port",
+        src: url("photo-1760199789455-49098afd02f0"),
+        alt: "Hooded attacker working across several computer screens",
     },
     "meridian-bank-case-study": {
-        src: url("photo-1573166364839-1bfe9196c23e"),
-        alt: "Colleagues seated around a boardroom table",
+        src: url("photo-1601597111158-2fceff292cdc"),
+        alt: "Person pressing a button on an ATM keypad",
     },
     "jit-access-guide": {
-        src: url("photo-1488590528505-98d2b5aba04b"),
-        alt: "Open laptop computer switched on",
+        src: url("photo-1518281361980-b26bfd556770"),
+        alt: "Hourglass with sand running through it",
     },
     "hipaa-pam-guide": {
-        src: url("photo-1777269749032-d8d458ae594d"),
-        alt: "Empty hospital corridor with seating and doors",
+        src: url("photo-1666214277657-e60f05c40b04"),
+        alt: "Two clinicians reviewing patient scans on computer monitors",
     },
     "cicd-privileged-access": {
-        src: url("photo-1663524789637-9ed898d79611"),
-        alt: "Developer working at a laptop",
+        src: url("photo-1498050108023-c5249f4df085"),
+        alt: "Laptop showing lines of code on a developer's desk",
     },
     "omnipriv-4-release": {
-        src: url("photo-1668092548351-a90526eefb7e"),
-        alt: "Colleagues working together in a modern office",
+        src: url("photo-1551288049-bebda4e38f71"),
+        alt: "Analytics charts on a laptop screen",
     },
     "ssh-key-management": {
-        src: url("photo-1609358905581-e5381612486e"),
-        alt: "Wooden door with a brass handle and lock",
+        src: url("photo-1629654297299-c8506221ca97"),
+        alt: "Command line prompt with a sudo command typed",
     },
     "pam-business-case": {
-        src: url("photo-1787647561912-660e537b0c65"),
-        alt: "Team collaborating around a table in a modern office",
+        src: url("photo-1542744173-8e7e53415bb0"),
+        alt: "Presenter speaking to colleagues around a meeting table",
     },
     "soc2-pam-audit": {
-        src: url("photo-1675098978646-32d22c0b5b22"),
-        alt: "Person taking notes in a notebook beside a laptop",
+        src: url("photo-1554224155-6726b3ff858f"),
+        alt: "Person reviewing printed documents with a pen and calculator",
     },
     "zero-trust-pam-guide": {
-        src: url("photo-1571826784833-50a3087d9d60"),
-        alt: "Colleague presenting at a whiteboard during a meeting",
+        src: url("photo-1754494977436-a5c202306fe4"),
+        alt: "Access card reader beside a secured door",
     },
     "stale-privilege-accounts": {
-        src: url("photo-1587639499910-963a961a2c23"),
-        alt: "Person writing with a pen on paper",
+        src: url("photo-1785413872621-bfd6377f671c"),
+        alt: "Rows of old rusty keys hanging on a wall",
     },
     "privileged-access-management-best-practices-2026": {
-        src: url("photo-1654721217546-724e68918b61"),
-        alt: "Two colleagues reviewing written notes at a desk",
+        src: url("photo-1754548930574-6a995e5eb5a7"),
+        alt: "Hand ticking off items on a checklist",
     },
     "pam-solution-features": {
-        src: url("photo-1668092548064-730e05fd0324"),
-        alt: "Busy open-plan office with people at workstations",
+        src: url("photo-1782945217386-300f33f22069"),
+        alt: "Blue-lit control room lined with consoles",
     },
     "bank-case-study": {
-        src: url("photo-1573165231977-3f0e27806045"),
-        alt: "Group working on laptops around a wooden table",
+        src: url("photo-1486406146926-c627a92ad1ab"),
+        alt: "Low-angle view of high-rise office towers",
     },
     "privileged-access-management-use-cases": {
-        src: url("photo-1714976326715-96d4a22f8da8"),
-        alt: "Team seated around a wooden meeting table",
+        src: url("photo-1758762641372-e3b52bf061d4"),
+        alt: "Engineers working at computers in an open office",
     },
     "pam-as-a-service": {
-        src: url("photo-1630673287511-4d477913d7a0"),
-        alt: "Two colleagues working at a table with laptops",
+        src: url("photo-1667984390538-3dea7a3fe33d"),
+        alt: "3D illustration of a cloud connected to computing nodes",
     },
     "privileged-access-management-pam-solution": {
-        src: url("photo-1573165759995-5865a394a1aa"),
-        alt: "People working together at a table with laptops",
+        src: url("photo-1762163516269-3c143e04175c"),
+        alt: "Server rack with rows of green status lights",
     },
     "best-pam-solutions-enterprises-2026": {
-        src: url("photo-1565688103955-d38e06888776"),
-        alt: "Colleagues seated in a conference room",
+        src: url("photo-1614064641938-3bbee52942c7"),
+        alt: "Red padlock resting on a computer keyboard",
     },
     "pim-vs-pam-key-differences": {
-        src: url("photo-1739287088753-73a9b8b771bc"),
-        alt: "Group of people seated around a white table",
+        src: url("photo-1769029269011-b32f787c288c"),
+        alt: "Person holding up a blank ID badge",
     },
     "importance-of-privileged-access-management-for-cybersecurity": {
-        src: url("photo-1550591105-4e692a5c22bb"),
-        alt: "Close-up of audio and network connectors",
+        src: url("photo-1549605659-32d82da3a059"),
+        alt: "Person in silhouette in front of monitors full of code",
     },
     "one-identity-privileged-access-management": {
-        src: url("photo-1622675363311-3e1904dc1885"),
-        alt: "Four colleagues with laptops in a board meeting",
+        src: url("photo-1585079374502-415f8516dcc3"),
+        alt: "Glowing fingerprint on a biometric scanner",
     },
     "pam-solution-saudi-arabia": {
-        src: url("photo-1663900108404-a05e8bf82cda"),
-        alt: "City skyline illuminated at night",
+        src: url("photo-1694018359679-49465b4c0d61"),
+        alt: "Kingdom Centre tower in Riyadh against an orange sky",
     },
     "zero-trust-saudi-arabia-pam-jit-access": {
-        src: url("photo-1622675205169-901710ac8643"),
-        alt: "Colleagues discussing a project around a table",
-    },
-    "ai-pam-solutions": {
-        src: url("photo-1531746790731-6c087fecd65a"),
-        alt: "Secure AI PAM solutions for human, machine, and automated access",
+        src: url("photo-1663900108404-a05e8bf82cda"),
+        alt: "City skyline lit up at night",
     },
 };
 

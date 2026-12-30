@@ -102,7 +102,7 @@ function renderArticle(markdown: string, toc: TocItem[]): React.ReactNode[] {
   let h = 0;
 
   const isBlockStart = (line: string) =>
-    /^(#{2,4} |- |\d+\. |> |```|!\[)/.test(line.trim());
+    /^(#{2,4} |- |\d+\. |> |```|!\[|\|)/.test(line.trim());
 
   while (i < lines.length) {
     const line = lines[i].trim();
@@ -193,6 +193,50 @@ function renderArticle(markdown: string, toc: TocItem[]): React.ReactNode[] {
       continue;
     }
 
+    // Table: `| a | b |` rows, the second row being the `| --- |` divider.
+    if (line.startsWith("|")) {
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        const cells = lines[i].trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+        if (!cells.every((c) => /^:?-{3,}:?$/.test(c))) rows.push(cells);
+        i++;
+      }
+      const [head, ...body] = rows;
+      nodes.push(
+        <div key={key} className={`mt-7 first:mt-0 overflow-x-auto rounded-2xl border ${mediaBorder}`}>
+          <table className="w-full min-w-[32rem] border-collapse text-left text-[0.9375rem] leading-[1.6]">
+            <thead className="bg-slate-50 dark:bg-[#15171A]">
+              <tr>
+                {head.map((c, k) => (
+                  <th key={k} scope="col" className={`px-4 py-3 font-semibold ${ink}`}>
+                    {renderInline(c)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {body.map((r, k) => (
+                <tr key={k} className="border-t border-slate-900/[0.06] dark:border-white/[0.06]">
+                  {r.map((c, m) =>
+                    m === 0 ? (
+                      <th key={m} scope="row" className={`px-4 py-3 align-top font-semibold ${ink}`}>
+                        {renderInline(c)}
+                      </th>
+                    ) : (
+                      <td key={m} className="px-4 py-3 align-top text-slate-700 dark:text-slate-300">
+                        {renderInline(c)}
+                      </td>
+                    )
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      continue;
+    }
+
     // Blockquote
     if (line.startsWith("> ")) {
       const quote: string[] = [];
@@ -233,6 +277,46 @@ function renderArticle(markdown: string, toc: TocItem[]): React.ReactNode[] {
   return nodes;
 }
 
+/* ─── STRUCTURED DATA ───────────────────────────────── */
+
+const SITE = "https://omnipriv.com";
+
+function toIso(date: string): string | undefined {
+  const t = new Date(date);
+  return Number.isNaN(t.getTime()) ? undefined : t.toISOString().slice(0, 10);
+}
+
+/**
+ * Question and answer pairs from a "Frequently asked questions" section:
+ * each `###` heading is a question and the text up to the next heading is
+ * its answer. Used for FAQPage structured data, so it always matches what
+ * the reader sees.
+ */
+function faqFrom(markdown: string): { q: string; a: string }[] {
+  const start = markdown.search(/^##\s+(frequently asked questions|faqs?)\s*$/im);
+  if (start < 0) return [];
+  const out: { q: string; a: string }[] = [];
+  let q = "";
+  let a: string[] = [];
+  const flush = () => {
+    if (q && a.length) out.push({ q, a: plain(a.join(" ")) });
+  };
+  for (const raw of markdown.slice(start).split("\n").slice(1)) {
+    const line = raw.trim();
+    if (/^##\s/.test(line)) break;
+    const h = line.match(/^###\s+(.*)$/);
+    if (h) {
+      flush();
+      q = plain(h[1]);
+      a = [];
+    } else if (line && q) {
+      a.push(line.replace(/^[-*]\s+/, ""));
+    }
+  }
+  flush();
+  return out;
+}
+
 /* ─── STATIC PARAMS ─────────────────────────────────── */
 
 export function generateStaticParams() {
@@ -246,12 +330,26 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const post = posts[params.slug];
   if (!post) return { title: "Post Not Found" };
+  const title = post.metaTitle ?? `${post.title}: OmniPriv Blog`;
+  const description = post.metaDescription ?? post.excerpt;
+  const cover = getCover(params.slug);
+  const images = cover ? [{ url: cover.src, alt: cover.alt }] : undefined;
   return {
-    title: post.metaTitle
-      ? { absolute: post.metaTitle }
-      : { absolute: `${post.title}: OmniPriv Blog` },
-    description: post.metaDescription ?? post.excerpt,
+    title: { absolute: title },
+    description,
+    keywords: post.tags,
     alternates: { canonical: `/blog/${params.slug}` },
+    openGraph: {
+      type: "article",
+      url: `/blog/${params.slug}`,
+      title,
+      description,
+      publishedTime: toIso(post.date),
+      authors: [post.author],
+      tags: post.tags,
+      images,
+    },
+    twitter: { card: "summary_large_image", title, description, images: cover ? [cover.src] : undefined },
   };
 }
 
@@ -261,6 +359,10 @@ export async function generateMetadata(
  * share a topic point at each other instead of competing.
  */
 const PRODUCT_LINKS: Record<string, { href: string; label: string }[]> = {
+  "modern-pam-privileged-access-management-tools-for-ai-agents-2027": [
+    { href: "/solutions/ai-pam-solutions", label: "AI PAM solutions" },
+    { href: "/solutions/ai-agent-security", label: "AI agent security" },
+  ],
   "ai-pam-solutions": [
     { href: "/ai-pam", label: "The AI-PAM engine" },
     { href: "/solutions/ai-pam-solutions", label: "AI PAM solutions" },
@@ -307,9 +409,44 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const cover = getCover(params.slug) ?? fallback;
   const toc = headingIds(post.content);
   const related = relatedPosts(params.slug);
+  const url = `${SITE}/blog/${params.slug}`;
+  const faq = faqFrom(post.content);
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.metaDescription ?? post.excerpt,
+      datePublished: toIso(post.date),
+      author: { "@type": "Organization", name: post.author, url: SITE },
+      publisher: { "@type": "Organization", name: "OmniPriv", logo: { "@type": "ImageObject", url: `${SITE}/omnipriv-icon.png` } },
+      image: cover.src.startsWith("http") ? cover.src : `${SITE}${cover.src}`,
+      mainEntityOfPage: url,
+      keywords: post.tags.join(", "),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+        { "@type": "ListItem", position: 3, name: post.title, item: url },
+      ],
+    },
+    ...(faq.length
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          },
+        ]
+      : []),
+  ];
 
   return (
     <div className="aip">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <ReadingProgress targetId="article-body" />
 
       {/* Header: breadcrumb, title, summary and cover */}

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, ClipboardCheck, Clock, Compass, ShieldCheck, Terminal, Timer } from "lucide-react";
+import { ArrowRight, BookOpen, ClipboardCheck, ShieldCheck, Timer } from "lucide-react";
 
 import Spotlight from "@/components/aipam/Spotlight";
 import BlogExplorer from "@/components/blog/BlogExplorer";
 import BlogNewsletter from "@/components/blog/BlogNewsletter";
 import CheckChips from "@/components/pageui/CheckChips";
-import { ClosingBand, FactsStrip, FaqSplit, Heading, Paras, mutedBand, sectionLine } from "@/components/pageui/blocks";
+import { ClosingBand, FaqSplit, Heading, mutedBand, sectionLine } from "@/components/pageui/blocks";
 import Prose from "@/components/sections/Prose";
 import { getCover } from "@/lib/blog-covers";
 import { posts } from "@/lib/blog-data";
@@ -40,19 +40,10 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 const allEntries = Object.entries(posts);
 
-/* Newest first, used for the fallback featured pick. */
+/* Newest first. */
 const byNewest = [...allEntries].sort(
     (a, b) => new Date(b[1].date).getTime() - new Date(a[1].date).getTime(),
 );
-
-/*
- * The featured post is pinned by slug, but falls back to the newest post if
- * that slug is ever renamed. The previous version indexed the record directly
- * and then called .charAt() on the result, so removing the slug crashed the
- * build rather than degrading.
- */
-const FEATURED_SLUG = "privileged-access-management-solutions-guide-2026";
-const featuredSlug = posts[FEATURED_SLUG] ? FEATURED_SLUG : byNewest[0][0];
 
 function toCard(slug: string, post: (typeof posts)[string]): BlogCard {
     return {
@@ -69,10 +60,6 @@ function toCard(slug: string, post: (typeof posts)[string]): BlogCard {
     };
 }
 
-const featured = toCard(featuredSlug, posts[featuredSlug]);
-const gridPosts = byNewest
-    .filter(([slug]) => slug !== featuredSlug)
-    .map(([slug, post]) => toCard(slug, post));
 
 /* Derived from the post data, so a new category in blog-data.ts appears here
    automatically instead of being silently unreachable. */
@@ -89,22 +76,35 @@ const categories: BlogCategory[] = Array.from(counts.entries())
     }))
     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 
+/*
+ * Hero, from the December 2026 design concept: copy on the left, a photo
+ * collage with two floating "product" cards on the right. Photos are free
+ * Unsplash images (images.unsplash.com, allowed in next.config.js).
+ */
 const hero = {
-    badge: "Blog & Insights",
-    titleLead: "Guides for people who have to",
-    titleAccent: "defend the decision.",
-    intro: [
-        "Best practices, security research, compliance guidance and product updates on privileged access, written to be read by the engineer, the auditor and the person signing the budget.",
-    ] as RichText,
-    body: [
-        `${allEntries.length} articles across ${categories.length} topics, from first-principles explainers to deployment and protocol detail.`,
-    ] as RichText,
-    primary: { href: "/demo", label: "Request a Demo" },
-    secondary: { href: "/platform", label: "Explore the Platform" },
-    image: {
-        src: "https://images.unsplash.com/photo-1653656120510-b800119e5b73?auto=format&fit=crop&w=1200&q=70",
-        alt: "Person reading through printed documents beside a laptop at a desk",
-    },
+    eyebrow: "OmniPriv Blog \u00b7 PAM & AI PAM",
+    titleLead: "Know which people and AI agents hold the keys,",
+    titleAccent: "and what they did with them.",
+    lead: "Plain-English guides to PAM and AI PAM: how to vault credentials, give access only when it is needed, record every session and hand auditors the proof. Written for the engineers who run it, the auditors who check it and the people who sign the budget.",
+    primary: { href: "#bl-articles", label: "Read the PAM guides" },
+    secondary: { href: "/demo", label: "Request a Demo" },
+    photos: [
+        {
+            src: "https://images.unsplash.com/photo-1764452008254-eed469a4fad3?auto=format&fit=crop&w=900&q=75",
+            alt: "Engineer coding on a laptop at night with city lights behind",
+            tag: "Engineers who run PAM",
+        },
+        {
+            src: "https://images.unsplash.com/photo-1584169417032-d34e8d805e8b?auto=format&fit=crop&w=700&q=75",
+            alt: "Server room aisle with equipment racks",
+            tag: "Servers & databases",
+        },
+        {
+            src: "https://images.unsplash.com/photo-1614064548237-096f735f344f?auto=format&fit=crop&w=700&q=75",
+            alt: "Padlock resting on a laptop with light trails",
+            tag: "Locked by default",
+        },
+    ],
 };
 
 const picksSection = {
@@ -142,36 +142,6 @@ const picks: IconCard[] = [
         title: "SOC 2 Type II and PAM",
         text: "What auditors look for in privileged access controls, and which evidence they expect to be produced rather than reconstructed.",
         href: "/blog/soc2-pam-audit",
-    },
-];
-
-const editorialSection = {
-    title: "What we publish, and what we don't",
-    lead: [
-        "An editorial policy is only worth stating if it rules some things out. These four do.",
-    ] as RichText,
-};
-
-const editorialPillars = [
-    {
-        icon: BookOpen,
-        title: "No vendor league tables",
-        text: "We do not write \u201ctop 10 PAM vendors\u201d pieces that happen to rank us first. If a comparison is useful, it explains the trade-offs rather than declaring a winner.",
-    },
-    {
-        icon: ShieldCheck,
-        title: "Framework-mapped, not framework-flavoured",
-        text: "Compliance articles reference the actual control sets: SOC 2, ISO 27001, NIST SP 800-53, HIPAA, PCI DSS and SOX 404, rather than gesturing at \u201ccompliance\u201d generally.",
-    },
-    {
-        icon: Terminal,
-        title: "Deployment detail over positioning",
-        text: "Protocol behaviour, architecture and operational consequences, because those are the things that decide whether a rollout succeeds.",
-    },
-    {
-        icon: Compass,
-        title: "Corrected, not quietly rewritten",
-        text: "Articles are revised as the guidance changes. The date on each card reflects the published version, and substantive corrections are made in the open.",
     },
 ];
 
@@ -213,117 +183,90 @@ const faqs: FaqEntry[] = [
     },
 ];
 
-/* Total reading time across every article, derived from the posts. */
-const totalMinutes = allEntries.reduce((a, [, p]) => a + (parseInt(p.readTime, 10) || 0), 0);
-
-const FACTS = [
-    { value: allEntries.length, label: "articles, from explainers to deployment detail" },
-    { value: categories.length, label: "topics, from best practice to security research" },
-    { value: totalMinutes, suffix: " min", label: "of reading across the whole library" },
-    { value: 6, label: "compliance frameworks referenced by their actual control sets" },
-];
-
-/* Every post, newest first, for the explorer (the featured one included). */
+/* Every post, newest first, for the explorer. */
 const allPosts = byNewest.map(([slug, post]) => toCard(slug, post));
-
-/* Latest three after the featured post, for the hero rail. */
-const latest = gridPosts.slice(0, 3);
-
-const fmt = (d: string) => {
-    const t = new Date(d);
-    return Number.isNaN(t.getTime()) ? d : t.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-};
 
 export default function BlogPage() {
     return (
         <div className="aip">
             <Spotlight />
 
-            {/* ─── HERO: copy + featured article ─────────────────── */}
+            {/* ─── HERO: copy + photo collage ────────────────── */}
             <section id="bl-hero" className={cn("relative overflow-hidden", sectionLine)}>
                 <div className="aip-hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-                <div className="container-xl relative pt-14 pb-12 lg:pt-20 lg:pb-16">
-                    <div className="grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-12 lg:gap-14 items-start">
+                <div className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[48rem] rounded-full bg-[radial-gradient(closest-side,rgba(0,184,219,0.18),transparent)]" aria-hidden="true" />
+                <div className="pointer-events-none absolute -bottom-48 -left-40 h-[28rem] w-[40rem] rounded-full bg-[radial-gradient(closest-side,rgba(0,102,122,0.10),transparent)]" aria-hidden="true" />
+                <div className="container-xl relative pt-14 pb-14 lg:pt-20 lg:pb-20">
+                    <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14">
                         <div className="min-w-0">
-                            <h1 className="op-h1 aip-h1" data-aos="fade-up">
+                            <span className="inline-flex items-center gap-2.5 rounded-full border border-[#00B8DB]/30 bg-white dark:bg-[#15171a] px-3.5 py-1.5 text-[0.75rem] font-semibold text-[#00667A] dark:text-[#7FE3F2]" data-aos="fade-up">
+                                <span className="h-2 w-2 rounded-full bg-[#00B8DB]" aria-hidden="true" />
+                                {hero.eyebrow}
+                            </span>
+                            <h1 className="op-h1 aip-h1 mt-6 !text-[2.375rem] !leading-[1.08] sm:!text-[3rem] xl:!text-[3.5rem] [text-wrap:balance]" data-aos="fade-up" data-aos-delay="60">
                                 {hero.titleLead} <span className="text-gradient">{hero.titleAccent}</span>
                             </h1>
-                            <div className="mt-6 max-w-[38rem]" data-aos="fade-up" data-aos-delay="120">
-                                <Paras items={[hero.intro, hero.body]} />
-                            </div>
+                            <p className="mt-6 max-w-[36rem] text-[1.125rem] leading-[1.65] text-slate-600 dark:text-slate-300" data-aos="fade-up" data-aos-delay="120">
+                                {hero.lead}
+                            </p>
                             <div className="mt-9 flex flex-col sm:flex-row gap-3" data-aos="fade-up" data-aos-delay="180">
-                                <Link href="#bl-articles" className="hp-btn-primary group">
-                                    Browse the articles
+                                <Link href={hero.primary.href} className="hp-btn-primary group">
+                                    {hero.primary.label}
                                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                                 </Link>
-                                <Link href={hero.primary.href} className="hp-btn-secondary">
-                                    {hero.primary.label}
+                                <Link href={hero.secondary.href} className="hp-btn-secondary">
+                                    {hero.secondary.label}
                                 </Link>
                             </div>
+                            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5 text-[0.875rem] text-slate-500 dark:text-slate-400" data-aos="fade-up" data-aos-delay="220">
+                                <li className="inline-flex items-center gap-2">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-[#00B8DB]" aria-hidden="true" />
+                                    <span><b className="font-semibold text-[#0a1628] dark:text-white">{allEntries.length}</b> articles</span>
+                                </li>
+                                <li className="inline-flex items-center gap-2">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-[#00B8DB]" aria-hidden="true" />
+                                    SOC 2, ISO 27001, NIST, HIPAA, PCI DSS
+                                </li>
+                                <li className="inline-flex items-center gap-2">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-[#00B8DB]" aria-hidden="true" />
+                                    New guides every month
+                                </li>
+                            </ul>
+                        </div>
 
-                            {/* latest rail */}
-                            <div className="mt-10" data-aos="fade-up" data-aos-delay="220">
-                                <div className="text-[0.8125rem] font-semibold text-slate-500">Latest</div>
-                                <ul className="mt-3 divide-y divide-slate-900/[0.06] dark:divide-white/[0.06] border-y border-slate-900/[0.06] dark:border-white/[0.06]">
-                                    {latest.map((p) => (
-                                        <li key={p.href}>
-                                            <Link href={p.href} className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3">
-                                                <span className="min-w-0">
-                                                    <span className="block truncate text-[0.9375rem] font-semibold text-slate-800 dark:text-slate-100 transition-colors group-hover:text-[#00667A] dark:group-hover:text-[#7FE3F2]">{p.title}</span>
-                                                    <span className="block text-[0.75rem] text-slate-500">
-                                                        {CATEGORY_LABELS[p.category] ?? p.category} · {p.readTime}
-                                                    </span>
-                                                </span>
-                                                <ArrowRight className="w-4 h-4 shrink-0 op-link transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
+                        {/* photo collage */}
+                        <div className="relative min-w-0 px-2 pt-5 sm:px-4" data-aos="fade-up" data-aos-delay="120">
+                            <div className="grid grid-cols-[1.25fr_1fr] grid-rows-[10rem_10rem] gap-3 sm:grid-rows-[12.5rem_12.5rem] sm:gap-4" role="group" aria-label="Photos of engineers working on secure systems">
+                                {hero.photos.map((ph, i) => (
+                                    <figure key={ph.src} className={cn("relative m-0 overflow-hidden rounded-3xl border border-slate-900/[0.06] dark:border-white/[0.08] bg-[#0b2a3f] shadow-[0_18px_40px_rgba(10,22,40,0.16)]", i === 0 && "row-span-2")}>
+                                        <Image src={ph.src} alt={ph.alt} fill priority sizes={i === 0 ? "(max-width: 1024px) 55vw, 30vw" : "(max-width: 1024px) 45vw, 22vw"} className="object-cover" />
+                                        <span className={cn("absolute inset-0 from-transparent from-45% to-[#0a1628]/60", i === 0 ? "bg-gradient-to-t" : "bg-gradient-to-b")} aria-hidden="true" />
+                                        <figcaption className={cn("absolute left-3.5 right-3 text-[0.6875rem] font-semibold text-white sm:text-[0.75rem]", i === 0 ? "top-3.5" : "bottom-3.5")}>{ph.tag}</figcaption>
+                                    </figure>
+                                ))}
+                            </div>
+
+                            {/* live session pill */}
+                            <div className="absolute right-0 top-0 inline-flex items-center gap-2.5 rounded-full border border-slate-900/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#15171a] px-3.5 py-2 text-[0.8125rem] font-semibold text-[#0a1628] dark:text-white shadow-[0_14px_32px_rgba(10,22,40,0.22)]" aria-hidden="true">
+                                <span className="relative flex h-2.5 w-2.5">
+                                    <span className="absolute inline-flex h-full w-full rounded-full bg-[#E5484D] opacity-60 motion-safe:animate-ping" />
+                                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#E5484D]" />
+                                </span>
+                                Live session &middot; recording
+                            </div>
+
+                            {/* access request card */}
+                            <div className="absolute bottom-6 left-0 w-[12rem] rounded-2xl border border-slate-900/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#15171a] p-3 sm:p-4 shadow-[0_14px_32px_rgba(10,22,40,0.22)] sm:-left-4 sm:w-[15.5rem]" aria-hidden="true">
+                                <div className="text-[0.6875rem] font-semibold text-[#00667A] dark:text-[#7FE3F2]">Access request</div>
+                                <div className="mt-1 whitespace-nowrap text-[0.8125rem] font-bold text-[#0a1628] dark:text-white sm:text-[0.9375rem]">Contractor &rarr; prod-db-02</div>
+                                <p className="mt-0.5 text-[0.8125rem] leading-snug text-slate-500 dark:text-slate-400">Approved by security lead &middot; expires in 30 min</p>
+                                <div className="mt-2.5 flex gap-1.5">
+                                    <span className="rounded-full bg-[#00B8DB]/[0.14] px-2.5 py-0.5 text-[0.75rem] font-semibold text-[#00667A] dark:text-[#7FE3F2]">Approved</span>
+                                    <span className="rounded-full bg-[#00B8DB]/[0.14] px-2.5 py-0.5 text-[0.75rem] font-semibold text-[#00667A] dark:text-[#7FE3F2]">Recorded</span>
+                                </div>
                             </div>
                         </div>
-
-                        {/* featured */}
-                        <div className="min-w-0" data-aos="fade-up" data-aos-delay="120">
-                            <Link href={featured.href} className="aip-card group block overflow-hidden rounded-3xl border">
-                                {featured.image && (
-                                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-[#15171a]">
-                                        <Image src={featured.image.src} alt={featured.image.alt} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1628]/70 via-transparent to-transparent" aria-hidden="true" />
-                                        <span className="absolute left-4 top-4 rounded-full bg-[#00B8DB] px-3 py-1 text-[0.75rem] font-semibold text-[#03121c]">Featured</span>
-                                        <span className="absolute left-4 bottom-4 rounded-full bg-white/90 dark:bg-[#0b0c0e]/85 backdrop-blur px-3 py-1 text-[0.75rem] font-semibold text-[#00667A] dark:text-[#7FE3F2]">
-                                            {CATEGORY_LABELS[featured.category] ?? featured.category}
-                                        </span>
-                                    </div>
-                                )}
-                                <div className="p-6 lg:p-8">
-                                    <div className="flex flex-wrap items-center gap-3 text-[0.8125rem] text-slate-500">
-                                        <span>{fmt(featured.date)}</span>
-                                        <span className="h-1 w-1 rounded-full bg-slate-300 dark:bg-slate-600" aria-hidden="true" />
-                                        <span className="inline-flex items-center gap-1">
-                                            <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                                            {featured.readTime}
-                                        </span>
-                                    </div>
-                                    <h2 className="mt-3 text-[1.5rem] lg:text-[1.75rem] font-bold leading-[1.15] tracking-[-0.02em] text-[#0a1628] dark:text-white transition-colors group-hover:text-[#00667A] dark:group-hover:text-[#7FE3F2]" style={{ fontFamily: "var(--font-syne)" }}>
-                                        {featured.title}
-                                    </h2>
-                                    <p className="op-card-text mt-3 line-clamp-3">{featured.excerpt}</p>
-                                    <div className="mt-5 flex flex-wrap gap-1.5">
-                                        {featured.tags.slice(0, 4).map((t) => (
-                                            <span key={t} className="rounded-lg border border-slate-900/[0.08] dark:border-white/[0.08] px-2.5 py-1 text-[0.75rem] text-slate-600 dark:text-slate-400">
-                                                {t}
-                                            </span>
-                                        ))}
-                                    </div>
-                                    <span className="mt-6 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold op-link">
-                                        Read the guide
-                                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-                                    </span>
-                                </div>
-                            </Link>
-                        </div>
                     </div>
-                    <FactsStrip facts={FACTS} />
                 </div>
             </section>
 
@@ -370,43 +313,6 @@ export default function BlogPage() {
                     </div>
                 </div>
             </section>
-
-            {/* ─── EDITORIAL POLICY (dark band) ───────────────────── */}
-            <div className="dark">
-                <section id="bl-policy" className="relative overflow-hidden op-band-navy">
-                    <div className="aip-engine-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-                    <div className="container-xl op-sec relative">
-                        <div className="grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-12 lg:gap-16 items-start">
-                            <div className="min-w-0 lg:sticky lg:top-32">
-                                <Heading title={editorialSection.title}>
-                                    <Prose segments={editorialSection.lead} className="text-[1.0625rem]" />
-                                </Heading>
-                                <div className="mt-8" data-aos="fade-up">
-                                    <div className="text-[0.8125rem] font-semibold text-slate-400">Topics covered</div>
-                                    <ul className="mt-3 flex flex-wrap gap-2">
-                                        {categories.map((c) => (
-                                            <li key={c.value} className="rounded-lg border border-[#00B8DB]/30 bg-[#00B8DB]/[0.07] px-2.5 py-1 text-[0.75rem] font-semibold text-[#7FE3F2]">
-                                                {c.label} <span className="opacity-60 tabular-nums">{c.count}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            </div>
-                            <div className="min-w-0 grid sm:grid-cols-2 gap-4">
-                                {editorialPillars.map((p, i) => (
-                                    <article key={p.title} className="aip-card min-w-0 rounded-3xl border p-6" data-aos="fade-up" data-aos-delay={String((i % 2) * 70)}>
-                                        <span className="inline-flex items-center justify-center w-11 h-11 rounded-2xl border border-[#00B8DB]/40 bg-[#0b0c0e] text-[#00B8DB]">
-                                            <p.icon className="w-5 h-5" aria-hidden="true" />
-                                        </span>
-                                        <h3 className="op-card-title mt-5">{p.title}</h3>
-                                        <p className="op-card-text mt-2">{p.text}</p>
-                                    </article>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
 
             {/* ─── NEWSLETTER ─────────────────────────────────────── */}
             <section id="bl-newsletter" className={cn(mutedBand, sectionLine)}>
