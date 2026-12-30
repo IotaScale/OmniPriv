@@ -77,9 +77,9 @@ const categories: BlogCategory[] = Array.from(counts.entries())
     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 
 /*
- * Hero, from the December 2026 design concept: copy on the left, a photo
- * collage with two floating "product" cards on the right. Photos are free
- * Unsplash images (images.unsplash.com, allowed in next.config.js).
+ * Hero, from the December 2026 design concept: copy on the left, a collage
+ * of the three newest articles (each tile links to its post, cover from
+ * lib/blog-covers.ts) with two floating "product" cards on the right.
  */
 const hero = {
     eyebrow: "OmniPriv Blog \u00b7 PAM & AI PAM",
@@ -88,23 +88,6 @@ const hero = {
     lead: "Plain-English guides to PAM and AI PAM: how to vault credentials, give access only when it is needed, record every session and hand auditors the proof. Written for the engineers who run it, the auditors who check it and the people who sign the budget.",
     primary: { href: "#bl-articles", label: "Read the PAM guides" },
     secondary: { href: "/demo", label: "Request a Demo" },
-    photos: [
-        {
-            src: "https://images.unsplash.com/photo-1764452008254-eed469a4fad3?auto=format&fit=crop&w=900&q=75",
-            alt: "Engineer coding on a laptop at night with city lights behind",
-            tag: "Engineers who run PAM",
-        },
-        {
-            src: "https://images.unsplash.com/photo-1584169417032-d34e8d805e8b?auto=format&fit=crop&w=700&q=75",
-            alt: "Server room aisle with equipment racks",
-            tag: "Servers & databases",
-        },
-        {
-            src: "https://images.unsplash.com/photo-1614064548237-096f735f344f?auto=format&fit=crop&w=700&q=75",
-            alt: "Padlock resting on a laptop with light trails",
-            tag: "Locked by default",
-        },
-    ],
 };
 
 const picksSection = {
@@ -186,6 +169,9 @@ const faqs: FaqEntry[] = [
 /* Every post, newest first, for the explorer. */
 const allPosts = byNewest.map(([slug, post]) => toCard(slug, post));
 
+/* The three newest articles, shown as the hero collage. */
+const latest = allPosts.slice(0, 3);
+
 export default function BlogPage() {
     return (
         <div className="aip">
@@ -234,20 +220,35 @@ export default function BlogPage() {
                             </ul>
                         </div>
 
-                        {/* photo collage */}
+                        {/* latest articles collage */}
                         <div className="relative min-w-0 px-2 pt-5 sm:px-4" data-aos="fade-up" data-aos-delay="120">
-                            <div className="grid grid-cols-[1.25fr_1fr] grid-rows-[10rem_10rem] gap-3 sm:grid-rows-[12.5rem_12.5rem] sm:gap-4" role="group" aria-label="Photos of engineers working on secure systems">
-                                {hero.photos.map((ph, i) => (
-                                    <figure key={ph.src} className={cn("relative m-0 overflow-hidden rounded-3xl border border-slate-900/[0.06] dark:border-white/[0.08] bg-[#0b2a3f] shadow-[0_18px_40px_rgba(10,22,40,0.16)]", i === 0 && "row-span-2")}>
-                                        <Image src={ph.src} alt={ph.alt} fill priority sizes={i === 0 ? "(max-width: 1024px) 55vw, 30vw" : "(max-width: 1024px) 45vw, 22vw"} className="object-cover" />
-                                        <span className={cn("absolute inset-0 from-transparent from-45% to-[#0a1628]/60", i === 0 ? "bg-gradient-to-t" : "bg-gradient-to-b")} aria-hidden="true" />
-                                        <figcaption className={cn("absolute left-3.5 right-3 text-[0.6875rem] font-semibold text-white sm:text-[0.75rem]", i === 0 ? "top-3.5" : "bottom-3.5")}>{ph.tag}</figcaption>
-                                    </figure>
+                            <ul className="grid grid-cols-[1.25fr_1fr] grid-rows-[12rem_12rem] gap-3 sm:grid-rows-[12.5rem_12.5rem] sm:gap-4" aria-label="Latest articles">
+                                {latest.map((p, i) => (
+                                    <li key={p.href} className={cn("min-w-0", i === 0 && "row-span-2")}>
+                                        <Link href={p.href} className="group relative block h-full overflow-hidden rounded-3xl border border-slate-900/[0.06] dark:border-white/[0.08] bg-[#0b2a3f] shadow-[0_18px_40px_rgba(10,22,40,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00B8DB] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0b0c0e]">
+                                            {p.image && (
+                                                <Image src={p.image.src} alt="" fill priority sizes={i === 0 ? "(max-width: 1024px) 55vw, 30vw" : "(max-width: 1024px) 45vw, 22vw"} className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
+                                            )}
+                                            <span className={cn("absolute inset-0 from-[#0a1628]/90 via-[#0a1628]/45 to-transparent", i === 0 ? "bg-gradient-to-b" : "bg-gradient-to-t")} aria-hidden="true" />
+                                            <span className={cn("absolute inset-x-3.5 flex flex-col gap-1.5 sm:inset-x-4", i === 0 ? "top-3.5 sm:top-4" : "bottom-3.5 sm:bottom-4")}>
+                                                <span className="text-[0.625rem] font-semibold text-[#7FE3F2] sm:text-[0.6875rem]">
+                                                    {i === 0 && <>New &middot; </>}{CATEGORY_LABELS[p.category] ?? p.category}
+                                                </span>
+                                                <span className={cn("font-bold leading-snug text-white transition-colors group-hover:text-[#7FE3F2]", i === 0 ? "line-clamp-4 text-[0.875rem] sm:text-[1.0625rem]" : "line-clamp-3 text-[0.75rem] sm:text-[0.875rem]")}>
+                                                    {p.title}
+                                                </span>
+                                                <span className="inline-flex items-center gap-1 text-[0.625rem] font-semibold text-white/75 sm:text-[0.6875rem]">
+                                                    {p.readTime}
+                                                    <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                                                </span>
+                                            </span>
+                                        </Link>
+                                    </li>
                                 ))}
-                            </div>
+                            </ul>
 
                             {/* live session pill */}
-                            <div className="absolute right-0 top-0 inline-flex items-center gap-2.5 rounded-full border border-slate-900/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#15171a] px-3.5 py-2 text-[0.8125rem] font-semibold text-[#0a1628] dark:text-white shadow-[0_14px_32px_rgba(10,22,40,0.22)]" aria-hidden="true">
+                            <div className="pointer-events-none absolute right-0 top-0 inline-flex items-center gap-2.5 rounded-full border border-slate-900/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#15171a] px-3.5 py-2 text-[0.8125rem] font-semibold text-[#0a1628] dark:text-white shadow-[0_14px_32px_rgba(10,22,40,0.22)]" aria-hidden="true">
                                 <span className="relative flex h-2.5 w-2.5">
                                     <span className="absolute inline-flex h-full w-full rounded-full bg-[#E5484D] opacity-60 motion-safe:animate-ping" />
                                     <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#E5484D]" />
@@ -256,7 +257,7 @@ export default function BlogPage() {
                             </div>
 
                             {/* access request card */}
-                            <div className="absolute bottom-6 left-0 w-[12rem] rounded-2xl border border-slate-900/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#15171a] p-3 sm:p-4 shadow-[0_14px_32px_rgba(10,22,40,0.22)] sm:-left-4 sm:w-[15.5rem]" aria-hidden="true">
+                            <div className="pointer-events-none absolute bottom-6 left-0 w-[12rem] rounded-2xl border border-slate-900/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#15171a] p-3 sm:p-4 shadow-[0_14px_32px_rgba(10,22,40,0.22)] sm:-left-4 sm:w-[15.5rem]" aria-hidden="true">
                                 <div className="text-[0.6875rem] font-semibold text-[#00667A] dark:text-[#7FE3F2]">Access request</div>
                                 <div className="mt-1 whitespace-nowrap text-[0.8125rem] font-bold text-[#0a1628] dark:text-white sm:text-[0.9375rem]">Contractor &rarr; prod-db-02</div>
                                 <p className="mt-0.5 text-[0.8125rem] leading-snug text-slate-500 dark:text-slate-400">Approved by security lead &middot; expires in 30 min</p>
